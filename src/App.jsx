@@ -193,7 +193,6 @@ const App = () => {
               (tab) => (
                 <button
                   key={tab}
-                  hidden={tab === "hustle"}
                   onClick={() => handleTabChange(tab)}
                   className="transition-colors hover:text-white"
                   style={{
