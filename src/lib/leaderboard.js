@@ -3,6 +3,44 @@ export const SHEET_CSV_URL =
 
 const MAX_POINTS_PER_DAY = 3;
 
+export const WEEKLY_PERIODS = [
+  {
+    label: "Week 1",
+    start: "2026-11-30",
+    end: "2026-12-05",
+    startLabel: "Nov 30",
+    endLabel: "Dec 5",
+  },
+  {
+    label: "Week 2",
+    start: "2026-12-06",
+    end: "2026-12-12",
+    startLabel: "Dec 6",
+    endLabel: "Dec 12",
+  },
+  {
+    label: "Week 3",
+    start: "2026-12-13",
+    end: "2026-12-19",
+    startLabel: "Dec 13",
+    endLabel: "Dec 19",
+  },
+  {
+    label: "Week 4",
+    start: "2026-12-20",
+    end: "2026-12-26",
+    startLabel: "Dec 20",
+    endLabel: "Dec 26",
+  },
+  {
+    label: "Week 5",
+    start: "2026-12-27",
+    end: "2026-12-31",
+    startLabel: "Dec 27",
+    endLabel: "Dec 31",
+  },
+];
+
 const collapse = (value) => String(value ?? "").trim().replace(/\s+/g, " ");
 
 // Capitalize the first letter of each word without touching the rest, so
@@ -19,6 +57,17 @@ const toDateKey = (timestamp) => {
   if (!match) return collapse(timestamp) || "unknown";
   const [, month, day, year] = match;
   return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+};
+
+const toLocalDateKey = (date = new Date()) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+    date.getDate(),
+  ).padStart(2, "0")}`;
+
+export const getWeekStatus = (period, todayKey = toLocalDateKey()) => {
+  if (todayKey < period.start) return "upcoming";
+  if (todayKey > period.end) return "final";
+  return "in-progress";
 };
 
 const toPoints = (value, label) => {
@@ -77,6 +126,7 @@ export function parseCsv(text) {
 export function buildLeaderboard(rows) {
   const people = new Map();
   const dailyByPerson = new Map();
+  const weeklyByPerson = new Map();
   const teams = new Map();
   const dailyByTeamMember = new Map();
 
@@ -133,8 +183,25 @@ export function buildLeaderboard(rows) {
   }
 
   for (const [key, points] of dailyByPerson) {
-    const person = people.get(key.slice(0, key.indexOf("\u0000")));
-    if (person) person.points += Math.min(MAX_POINTS_PER_DAY, points);
+    const separator = key.indexOf("\u0000");
+    const personKey = key.slice(0, separator);
+    const dateKey = key.slice(separator + 1);
+    const person = people.get(personKey);
+    if (!person) continue;
+
+    const capped = Math.min(MAX_POINTS_PER_DAY, points);
+    person.points += capped;
+
+    const weekIndex = WEEKLY_PERIODS.findIndex(
+      (period) => dateKey >= period.start && dateKey <= period.end,
+    );
+    if (weekIndex === -1) continue;
+
+    const weeklyKey = `${weekIndex}\u0000${personKey}`;
+    weeklyByPerson.set(
+      weeklyKey,
+      (weeklyByPerson.get(weeklyKey) ?? 0) + capped,
+    );
   }
 
   for (const [key, points] of dailyByTeamMember) {
@@ -163,9 +230,31 @@ export function buildLeaderboard(rows) {
     for (const day of person.days) activeDays.add(day);
   }
 
+  const weeks = WEEKLY_PERIODS.map((period, index) => {
+    const prefix = `${index}\u0000`;
+    const standings = [];
+
+    for (const [key, points] of weeklyByPerson) {
+      if (!key.startsWith(prefix)) continue;
+      const person = people.get(key.slice(prefix.length));
+      if (person) standings.push({ name: person.name, points });
+    }
+
+    const topPoints = standings.reduce(
+      (max, entry) => Math.max(max, entry.points),
+      0,
+    );
+    const winners = standings
+      .filter((entry) => entry.points === topPoints)
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    return { ...period, topPoints, winners };
+  });
+
   return {
     individuals,
     teams: teamStandings,
+    weeks,
     totals: {
       points: individuals.reduce((sum, person) => sum + person.points, 0),
       hustlers: individuals.length,

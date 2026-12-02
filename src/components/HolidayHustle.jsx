@@ -5,9 +5,10 @@ import {
   Trophy,
   ExternalLink,
   RefreshCw,
+  Coffee,
 } from "lucide-react";
 import { colors } from "../constants/theme";
-import { fetchLeaderboard } from "../lib/leaderboard";
+import { fetchLeaderboard, getWeekStatus } from "../lib/leaderboard";
 import hustleLogo from "../assets/hustle_logo.jpg";
 
 const FORM_URL = "https://forms.gle/MUa1B6t4BFdV3Ra7A";
@@ -152,6 +153,102 @@ const LeaderboardSkeleton = () => (
   </div>
 );
 
+const WEEK_ACCENTS = [colors.neonGreen, colors.neonPink, colors.neonBlue];
+
+const WeekCard = ({ week, accent }) => {
+  const status = getWeekStatus(week);
+  const winners = week.winners ?? [];
+  const isFinal = status === "final";
+  const isLive = status === "in-progress";
+
+  return (
+    <div
+      className={`p-4 rounded-2xl bg-black/20 border ${
+        isLive ? "border-zinc-600" : "border-zinc-800"
+      }`}
+    >
+      <div className="flex items-baseline justify-between gap-2 mb-3">
+        <span
+          className="text-[10px] font-black uppercase tracking-widest"
+          style={{ color: accent }}
+        >
+          {week.label}
+        </span>
+        <span className="text-[10px] font-black uppercase tracking-widest text-gray-600">
+          Ends {week.endLabel}
+        </span>
+      </div>
+
+      {isFinal && winners.length > 0 ? (
+        <div className="space-y-1.5">
+          {winners.map((winner) => (
+            <div
+              key={winner.name}
+              className="flex items-baseline justify-between gap-2"
+            >
+              <span className="min-w-0 truncate text-sm font-bold">
+                {winner.name}
+              </span>
+              <span
+                className="shrink-0 text-xs font-black tabular-nums"
+                style={{ color: accent }}
+              >
+                {winner.points} pts
+              </span>
+            </div>
+          ))}
+          <div className="flex items-center gap-1.5 pt-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <Coffee className="w-3 h-3" style={{ color: accent }} />
+            {winners.length === 1 ? "Mug winner" : "Mug winners"}
+          </div>
+        </div>
+      ) : (
+        <>
+          <p className="text-sm font-bold">
+            {isFinal ? "No winner" : isLive ? "In progress" : "Up next"}
+          </p>
+          <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-gray-600">
+            {isFinal
+              ? "No workouts logged"
+              : isLive
+                ? `Winner after ${week.endLabel}`
+                : `Starts ${week.startLabel}`}
+          </p>
+        </>
+      )}
+    </div>
+  );
+};
+
+const WeeklyWinners = ({ weeks }) => (
+  <div className="mt-6 pt-6 border-t border-zinc-800">
+    <div className="flex items-center gap-2 mb-1">
+      <Coffee
+        className="w-5 h-5 shrink-0"
+        style={{ color: colors.neonGreen }}
+      />
+      <h4
+        className="text-xs font-black uppercase tracking-widest"
+        style={{ color: colors.neonGreen }}
+      >
+        Weekly Mug Winners
+      </h4>
+    </div>
+    <p className="mb-4 text-xs text-gray-500">
+      Top individual each week takes home a Sanford Holiday Hustle coffee mug.
+    </p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      {weeks.map((week, index) => (
+        <WeekCard
+          key={week.label}
+          week={week}
+          accent={WEEK_ACCENTS[index % WEEK_ACCENTS.length]}
+        />
+      ))}
+    </div>
+  </div>
+);
+
 const Leaderboard = () => {
   const [data, setData] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -180,6 +277,7 @@ const Leaderboard = () => {
 
   const individuals = data?.individuals ?? [];
   const teams = data?.teams ?? [];
+  const weeks = data?.weeks ?? [];
   const visibleIndividuals = showAllIndividuals
     ? individuals
     : individuals.slice(0, SHOW_LIMIT);
@@ -344,6 +442,8 @@ const Leaderboard = () => {
               </LeaderboardPanel>
             </div>
           )}
+
+          <WeeklyWinners weeks={weeks} />
 
           <p className="mt-6 text-[10px] text-gray-600 uppercase tracking-widest text-center">
             Points cap at 3 per person, per day · Live from the Sanford Holiday
