@@ -1,0 +1,24 @@
+<section class="max-w-4xl mx-auto px-4 py-16">
+  <h2
+    class="text-3xl font-black mb-8 uppercase tracking-tighter flex items-center gap-3"
+  >
+    Photos
+  </h2>
+  <div class="flex gap-3 mb-8">
+    @for (album of albums; track album.name) {
+      <button
+        type="button"
+        (click)="select(album)"
+        class="px-4 py-2 rounded-full text-sm font-bold uppercase tracking-tight transition-colors"
+        [style.backgroundColor]="
+          this.album().name === album.name ? '#39FF14' : 'transparent'
+        "
+        [style.color]="this.album().name === album.name ? '#09090b' : '#888'"
+        style="border: 1px solid #27272a"
+      >
+        {{ album.name }}
+      </button>
+    }
+  </div>
+  <app-gallery [images]="images()" [album]="album().name" />
+</section>

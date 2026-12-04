@@ -1,0 +1,132 @@
+<div class="gallery">
+  <div class="gallery-content">
+    <button
+      type="button"
+      class="gallery-nav gallery-left"
+      aria-label="Previous image"
+      (click)="prev()"
+    >
+      <svg
+        class="gallery-chevron"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1"
+        viewBox="6 0 12 24"
+      >
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <img
+      class="gallery-image"
+      [src]="current()"
+      [alt]="'Photo ' + (index() + 1) + ' of ' + images().length"
+    />
+    <button
+      type="button"
+      class="gallery-nav gallery-right"
+      aria-label="Next image"
+      (click)="next()"
+    >
+      <svg
+        class="gallery-chevron"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1"
+        viewBox="6 0 12 24"
+      >
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="gallery-fullscreen-button"
+      aria-label="Toggle fullscreen"
+      (click)="toggleFullscreen()"
+    >
+      <svg
+        class="gallery-fullscreen-icon"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path d="M8 3H3v5m18 0V3h-5m0 18h5v-5M3 16v5h5" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="gallery-bullets">
+    @for (image of images(); track image; let i = $index) {
+      <button
+        type="button"
+        class="gallery-bullet"
+        [class.active]="i === index()"
+        [attr.aria-label]="'Go to image ' + (i + 1)"
+        (click)="go(i)"
+      ></button>
+    }
+  </div>
+
+  <img class="gallery-preload" [src]="nextSrc()" alt="" />
+</div>
+
+@if (fullscreen()) {
+  <div class="gallery-overlay" (click)="toggleFullscreen()">
+    <button
+      type="button"
+      class="gallery-close"
+      aria-label="Exit fullscreen"
+      (click)="toggleFullscreen()"
+    >
+      ×
+    </button>
+    <button
+      type="button"
+      class="gallery-nav gallery-left gallery-overlay-nav"
+      aria-label="Previous image"
+      (click)="prev(); $event.stopPropagation()"
+    >
+      <svg
+        class="gallery-chevron"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1"
+        viewBox="6 0 12 24"
+      >
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <img
+      class="gallery-overlay-image"
+      [src]="current()"
+      [alt]="'Photo ' + (index() + 1) + ' of ' + images().length"
+      (click)="$event.stopPropagation()"
+    />
+    <button
+      type="button"
+      class="gallery-nav gallery-right gallery-overlay-nav"
+      aria-label="Next image"
+      (click)="next(); $event.stopPropagation()"
+    >
+      <svg
+        class="gallery-chevron"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1"
+        viewBox="6 0 12 24"
+      >
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </div>
+}

@@ -1,0 +1,31 @@
+<section class="flex justify-center py-8 px-4 flyer-wrapper">
+  <div class="flyer">
+    <div class="header">
+      <img src="/logo_no_text.svg" alt="Mullet Foot" class="logo" />
+      <div>
+        <div class="logo-text">
+          Mullet
+          <span class="highlight" [style.color]="colors.neonGreen">Foot</span>
+        </div>
+        <div class="brand-text">Miles n Mugs</div>
+        <div class="tagline">Party in the back, pace in the front</div>
+      </div>
+    </div>
+
+    <div class="schedule">
+      @for (item of schedule; track item.day) {
+        <app-schedule-card [item]="item" variant="flyer" />
+      }
+    </div>
+
+    <div class="footer">
+      <div>
+        <div class="cta">Join the crew</div>
+        <div class="website">mulletfoot.com</div>
+      </div>
+      <div class="qr-container">
+        <img src="/qr.png" alt="QR Code" class="qr-code" />
+      </div>
+    </div>
+  </div>
+</section>

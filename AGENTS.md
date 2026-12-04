@@ -1,23 +1,34 @@
 # Mullet Foot Site
 
 ## Commands
-- `npm run dev` — Vite dev server with HMR at http://localhost:5173
-- `npm run build` — Production build to `dist/`
-- `npm run preview` — Preview production build locally
+- `npm start` (or `npm run dev`) — Angular dev server with HMR at http://localhost:4200
+- `npm run build` — Production build to `dist/mulletfoot-site/browser`
+- `npm test` — Vitest unit tests (`npx ng test --watch=false` for a single run)
+- `npm run watch` — Development build in watch mode
 
 ## Stack
-- Vite 6 + React 18 + Tailwind CSS 3
-- Icons: `lucide-react`
-- No router, no linter, no typechecker, no test framework
+- Angular 22 (standalone components, signals, zoneless) + TypeScript 6 + Tailwind CSS 3
+- Routing: Angular Router with hash location (`/#/schedule`); legacy `/#schedule` links are rewritten at startup
+- Icons: `@lucide/angular` (outline) + `simple-icons` (footer brand glyphs)
+- Tests: Vitest via `@angular/build:unit-test`
+- Analytics: `AnalyticsService` fires gtag page views on router navigation
 
 ## Structure
-- `src/App.jsx` — Single-page app with client-side tab state (`home`, `schedule`, `training`, `races`)
-- `src/assets/` — SVGs and other static assets imported as modules in JSX
-- All theme colors defined inline in `App.jsx` (neon green/pink/blue on dark bg)
+- `src/app/app.*` — shell: nav, footer, `<router-outlet>`, analytics wiring
+- `src/app/app.routes.ts` — lazy routes: home, schedule, training, races, photos, flyer, hustle
+- `src/app/app.config.ts` — router (hash location), HttpClient, legacy-hash initializer
+- `src/app/core/` — theme colors and analytics service
+- `src/app/data/` — typed schedule, races, C25K, and photo album manifest
+- `src/app/features/` — one folder per view; `holiday-hustle/leaderboard/` holds the typed leaderboard logic, service, and UI pieces
+- `src/app/shared/schedule-card/` — shared schedule card (web + flyer variants)
+- `public/` — logos, `hustle_logo.jpg`, `qr.png`, `CNAME`, and `assets/photos/<album>/`
+- `src/styles.css` — Tailwind layers and global print rules
 
 ## Conventions
-- No lint/typecheck/test scripts exist; verify by running `npm run dev` and checking the browser
-- No `.env` files needed
+- Run `npm test` and `npm run build` before shipping; there is no separate linter.
+- Keep the `v-48` / `v-3` / `v-5` class names as-is until the parity follow-up.
+- Photo albums are data: add filenames to `src/app/data/photos.ts` after dropping files in `public/assets/photos/<album>/`.
+- No `.env` files needed.
 - **Git workflow**: any content or code change must be committed and pushed directly to `main` so GitHub Actions picks it up. Stage only the changed files, commit, and push — do not leave changes unstaged.
 
 ## Git Workflow

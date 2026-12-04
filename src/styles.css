@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media screen {
+  body.flyer-active {
+    background: #666;
+  }
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .flyer-wrapper {
+    display: block !important;
+    min-height: auto;
+  }
+
+  .flyer {
+    width: 4.25in;
+    height: 5.5in;
+  }
+
+  nav,
+  footer {
+    display: none !important;
+  }
+}

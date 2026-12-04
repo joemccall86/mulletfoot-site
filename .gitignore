@@ -10,6 +10,9 @@ node_modules/
 /dist
 /build
 
+# Angular
+/.angular
+
 # Misc
 .DS_Store
 .env

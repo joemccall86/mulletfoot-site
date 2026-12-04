@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.run-card {
+  background: #1a1a1a;
+  border-radius: 6pt;
+  padding: 0.1in 0.12in;
+  border-left: 3pt solid;
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+}
+
+.run-icon {
+  flex-shrink: 0;
+  width: 16pt;
+  height: 16pt;
+}
+
+.run-content {
+  flex: 1;
+}
+
+.run-card.green {
+  border-left-color: #39ff14;
+}
+
+.run-card.blue {
+  border-left-color: #00d4ff;
+}
+
+.run-day {
+  font-size: 10pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
+  margin-bottom: 2pt;
+  display: flex;
+  align-items: center;
+  gap: 4pt;
+}
+
+.run-location {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1pt;
+}
+
+.run-address {
+  font-size: 6pt;
+  color: #6b7280;
+  margin-bottom: 2pt;
+}
+
+.run-reward {
+  font-size: 6pt;
+  padding: 1pt 5pt;
+  border-radius: 2pt;
+  background: #1a1a1a;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.run-reward.green {
+  color: #39ff14;
+}
+
+.run-reward.blue {
+  color: #00d4ff;
+}
