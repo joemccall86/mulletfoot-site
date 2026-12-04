@@ -68,8 +68,8 @@
 
 ## 10. Cutover
 
-- [ ] 10.1 Commit the port on `angular-migration`, merge to `main`, and verify the Pages workflow succeeds and `mulletfoot.com` serves the Angular build.
-- [ ] 10.2 Confirm rollback is possible by reverting the merge commit on a scratch branch; verify the React build is restored without touching the deployed site.
+- [x] 10.1 Commit the port on `angular-migration`, merge to `main`, and verify the Pages workflow succeeds and `mulletfoot.com` serves the Angular build.
+- [x] 10.2 Confirm rollback is possible by reverting the merge commit on a scratch branch; verify the React build is restored without touching the deployed site.
 
 ## Workflow follow-up
 
