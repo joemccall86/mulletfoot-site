@@ -1,3 +1,28 @@
+<ng-template #gallerySlides let-overlay="overlay">
+  <div
+    class="gallery-stage"
+    [class.gallery-stage--overlay]="overlay"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div
+      class="gallery-track"
+      [class.slide-next]="transition()?.direction === 'next'"
+      [class.slide-prev]="transition()?.direction === 'prev'"
+      (animationend)="finishTransition()"
+    >
+      @for (slide of slides(); track slide.key) {
+        <img
+          class="gallery-image"
+          [src]="slide.src"
+          [alt]="slide.alt"
+          (click)="$event.stopPropagation()"
+        />
+      }
+    </div>
+  </div>
+</ng-template>
+
 <div class="gallery">
   <div class="gallery-content">
     <button
@@ -18,11 +43,7 @@
         <polyline points="15 18 9 12 15 6" />
       </svg>
     </button>
-    <img
-      class="gallery-image"
-      [src]="current()"
-      [alt]="'Photo ' + (index() + 1) + ' of ' + images().length"
-    />
+    <ng-container *ngTemplateOutlet="gallerySlides"></ng-container>
     <button
       type="button"
       class="gallery-nav gallery-right"
@@ -82,7 +103,7 @@
       type="button"
       class="gallery-close"
       aria-label="Exit fullscreen"
-      (click)="toggleFullscreen()"
+      (click)="toggleFullscreen(); $event.stopPropagation()"
     >
       ×
     </button>
@@ -104,12 +125,9 @@
         <polyline points="15 18 9 12 15 6" />
       </svg>
     </button>
-    <img
-      class="gallery-overlay-image"
-      [src]="current()"
-      [alt]="'Photo ' + (index() + 1) + ' of ' + images().length"
-      (click)="$event.stopPropagation()"
-    />
+    <ng-container
+      *ngTemplateOutlet="gallerySlides; context: { overlay: true }"
+    ></ng-container>
     <button
       type="button"
       class="gallery-nav gallery-right gallery-overlay-nav"

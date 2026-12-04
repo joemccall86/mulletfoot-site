@@ -3,7 +3,9 @@ import { Gallery } from './gallery';
 
 const IMAGES = ['/a.jpg', '/b.jpg', '/c.jpg'];
 
-function createGallery(album = 'A'): ReturnType<typeof TestBed.createComponent<Gallery>> {
+function createGallery(
+  album = 'A',
+): ReturnType<typeof TestBed.createComponent<Gallery>> {
   const fixture = TestBed.createComponent(Gallery);
   fixture.componentRef.setInput('images', IMAGES);
   fixture.componentRef.setInput('album', album);
@@ -19,11 +21,18 @@ describe('Gallery', () => {
     expect(gallery.index()).toBe(0);
     gallery.prev();
     expect(gallery.index()).toBe(2);
+    gallery.finishTransition();
+
     gallery.next();
     expect(gallery.index()).toBe(0);
+    gallery.finishTransition();
+
     gallery.next();
+    gallery.finishTransition();
     gallery.next();
     expect(gallery.index()).toBe(2);
+    gallery.finishTransition();
+
     gallery.next();
     expect(gallery.index()).toBe(0);
   });
@@ -35,8 +44,45 @@ describe('Gallery', () => {
 
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(gallery.index()).toBe(1);
+    gallery.finishTransition();
+
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
     expect(gallery.index()).toBe(0);
+  });
+
+  it('renders the outgoing and incoming slides during a transition', async () => {
+    const fixture = createGallery();
+    await fixture.whenStable();
+    const gallery = fixture.componentInstance;
+
+    expect(gallery.slides().map((slide) => slide.src)).toEqual(['/a.jpg']);
+
+    gallery.next();
+    expect(gallery.slides().map((slide) => slide.src)).toEqual([
+      '/a.jpg',
+      '/b.jpg',
+    ]);
+
+    gallery.finishTransition();
+    expect(gallery.slides().map((slide) => slide.src)).toEqual(['/b.jpg']);
+  });
+
+  it('ignores navigation while a transition is running', async () => {
+    const fixture = createGallery();
+    await fixture.whenStable();
+    const gallery = fixture.componentInstance;
+
+    gallery.next();
+    expect(gallery.index()).toBe(1);
+    expect(gallery.transition()).toEqual({ from: 0, direction: 'next' });
+
+    gallery.next();
+    expect(gallery.index()).toBe(1);
+
+    gallery.finishTransition();
+    expect(gallery.transition()).toBeNull();
+    gallery.next();
+    expect(gallery.index()).toBe(2);
   });
 
   it('toggles fullscreen and locks body scroll', async () => {
@@ -53,12 +99,33 @@ describe('Gallery', () => {
     expect(document.body.style.overflow).toBe('');
   });
 
+  it('closes fullscreen when the close button is clicked', async () => {
+    const fixture = createGallery();
+    await fixture.whenStable();
+    const gallery = fixture.componentInstance;
+
+    gallery.toggleFullscreen();
+    await fixture.whenStable();
+
+    const close = fixture.nativeElement.querySelector(
+      '.gallery-close',
+    ) as HTMLButtonElement;
+    expect(close).toBeTruthy();
+
+    close.click();
+    await fixture.whenStable();
+
+    expect(gallery.fullscreen()).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+  });
+
   it('resets to the first image when the album changes', async () => {
     const fixture = createGallery('A');
     await fixture.whenStable();
     const gallery = fixture.componentInstance;
 
     gallery.next();
+    gallery.finishTransition();
     gallery.next();
     expect(gallery.index()).toBe(2);
 
