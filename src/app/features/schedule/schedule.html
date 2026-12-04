@@ -1,0 +1,12 @@
+<section class="max-w-4xl mx-auto px-4 py-16">
+  <h2
+    class="text-3xl font-black mb-12 uppercase tracking-tighter flex items-center gap-3"
+  >
+    <svg lucideCalendar [color]="colors.neonGreen"></svg> Weekly Meetups
+  </h2>
+  <div class="space-y-6">
+    @for (item of schedule; track item.day) {
+      <app-schedule-card [item]="item" />
+    }
+  </div>
+</section>

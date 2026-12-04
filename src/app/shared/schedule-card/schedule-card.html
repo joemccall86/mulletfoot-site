@@ -1,0 +1,61 @@
+@if (variant() === 'flyer') {
+  <div
+    class="run-card"
+    [class.green]="isGreen()"
+    [class.blue]="!isGreen()"
+    [style.borderLeftColor]="iconColor()"
+  >
+    <div class="run-content">
+      <div class="run-day" [style.color]="iconColor()">
+        @if (isGreen()) {
+          <svg lucideBeer [class]="'run-icon'" [size]="16"></svg>
+        } @else {
+          <svg lucideCoffee [class]="'run-icon'" [size]="16"></svg>
+        }
+        {{ item().day }} @ {{ item().time }}
+      </div>
+      <div class="run-location">{{ item().location }}</div>
+      <div class="run-address">{{ item().address }}</div>
+      <span
+        class="run-reward"
+        [class.green]="isGreen()"
+        [class.blue]="!isGreen()"
+        >{{ item().reward }}</span
+      >
+    </div>
+  </div>
+} @else {
+  <div
+    class="p-8 rounded-3xl bg-zinc-900 border-l-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+    [style.borderLeftColor]="iconColor()"
+  >
+    <div>
+      <div class="flex items-center gap-2 mb-2">
+        @if (isGreen()) {
+          <svg lucideBeer [class]="'w-6 h-6'" [color]="colors.neonGreen"></svg>
+        } @else {
+          <svg lucideCoffee [class]="'w-6 h-6'" [color]="colors.neonBlue"></svg>
+        }
+        <span class="font-black text-2xl uppercase tracking-tight"
+          >{{ item().day }} @ {{ item().time }}</span
+        >
+      </div>
+      <h3 class="text-xl font-bold text-white mb-1">{{ item().location }}</h3>
+      <div class="flex items-center gap-1 text-gray-500 text-sm mb-4">
+        <svg lucideMapPin [class]="'w-4 h-4'"></svg> {{ item().address }}
+      </div>
+      <div
+        class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-bold inline-block"
+        [style.color]="iconColor()"
+      >
+        {{ item().reward }}
+      </div>
+    </div>
+    <button
+      class="w-full md:w-auto px-6 py-3 bg-white text-black font-black rounded-xl hover:bg-gray-200 transition-colors uppercase text-sm cursor-pointer"
+      (click)="directions()"
+    >
+      Get Directions
+    </button>
+  </div>
+}

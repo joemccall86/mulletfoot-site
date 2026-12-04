@@ -1,0 +1,221 @@
+:host {
+  display: block;
+  --ig-primary-color: #39ff14;
+  --ig-secondary-color: #39ff14;
+  --ig-text-color: #e5e7eb;
+  --ig-background-color: transparent;
+  --ig-border-color: #27272a;
+  --ig-bullet-color: #52525b;
+  --ig-bullet-active-color: #39ff14;
+}
+
+.gallery-content {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #27272a;
+}
+
+.gallery-stage {
+  overflow: hidden;
+  background: #09090b;
+  touch-action: pan-y;
+}
+
+.gallery-track {
+  display: flex;
+}
+
+.gallery-track.slide-next {
+  animation: gallery-slide-next 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.gallery-track.slide-prev {
+  animation: gallery-slide-prev 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes gallery-slide-next {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes gallery-slide-prev {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track.slide-next,
+  .gallery-track.slide-prev {
+    animation-duration: 1ms;
+  }
+}
+
+.gallery-image {
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #09090b;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  transition: color 0.2s ease;
+}
+
+.gallery-nav:hover,
+.gallery-nav:focus-visible {
+  color: #39ff14;
+  outline: none;
+}
+
+.gallery-left {
+  left: 0;
+}
+
+.gallery-right {
+  right: 0;
+}
+
+.gallery-chevron {
+  display: block;
+  width: 30px;
+  height: 60px;
+}
+
+.gallery-fullscreen-button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  transition: color 0.2s ease;
+}
+
+.gallery-fullscreen-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.gallery-fullscreen-button:hover,
+.gallery-fullscreen-button:focus-visible {
+  color: #39ff14;
+  outline: none;
+}
+
+.gallery-bullets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.gallery-bullet {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 1px solid #52525b;
+  border-radius: 9999px;
+  background: #52525b;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-bullet.active {
+  border-color: #39ff14;
+  background: #39ff14;
+}
+
+.gallery-preload {
+  display: none;
+}
+
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.gallery-stage--overlay {
+  width: 95vw;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+.gallery-stage--overlay .gallery-track {
+  width: 100%;
+}
+
+.gallery-stage--overlay .gallery-image {
+  max-height: 90vh;
+}
+
+.gallery-overlay-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  font-size: 4rem;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 101;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-close:hover,
+.gallery-close:focus-visible {
+  color: #39ff14;
+  outline: none;
+}

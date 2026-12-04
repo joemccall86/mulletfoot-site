@@ -1,0 +1,107 @@
+<main>
+  <section
+    class="relative py-20 px-4 flex flex-col items-center justify-center text-center overflow-hidden"
+  >
+    <!-- Ambient Background Glows -->
+    <div
+      class="absolute top-0 left-1/4 w-64 h-64 rounded-full blur-[120px] opacity-20"
+      [style.backgroundColor]="colors.neonGreen"
+    ></div>
+    <div
+      class="absolute bottom-0 right-1/4 w-64 h-64 rounded-full blur-[120px] opacity-20"
+      [style.backgroundColor]="colors.neonPink"
+    ></div>
+
+    <div class="relative z-10 max-w-3xl">
+      <img
+        src="/logo.svg"
+        alt="Mullet Foot Running Club"
+        class="v-48 md:w-64 mx-auto mb-6"
+      />
+      <h1 class="text-5xl md:text-7xl font-black mb-6 italic tracking-tighter">
+        <span
+          [style.color]="colors.neonGreen"
+          [style.textShadow]="'0 0 20px ' + colors.neonGreen + '44'"
+        >
+          RUN CLUB
+        </span>
+      </h1>
+      <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+        Pace in the front, party in the back. A community for runners, walkers,
+        and ruckers who don't take themselves too seriously.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a
+          routerLink="/schedule"
+          class="px-8 py-3 rounded-full font-bold transition-transform hover:scale-105"
+          [style.backgroundColor]="colors.neonGreen"
+          style="color: black"
+        >
+          Join Next Run
+        </a>
+        <a
+          routerLink="/training"
+          class="px-8 py-3 rounded-full border-2 font-bold transition-transform hover:scale-105"
+          [style.borderColor]="colors.neonPink"
+          [style.color]="colors.neonPink"
+        >
+          Start 5K Plan
+        </a>
+        <a
+          routerLink="/hustle"
+          class="px-8 py-3 rounded-full border-2 font-bold transition-transform hover:scale-105"
+          [style.borderColor]="colors.neonBlue"
+          [style.color]="colors.neonBlue"
+        >
+          Holiday Hustle
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Vibe Grid -->
+  <section
+    class="max-w-6xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+  >
+    @for (item of vibe; track item.title; let i = $index) {
+      <div
+        class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all"
+      >
+        <div class="mb-4 text-white p-3 rounded-xl bg-zinc-800 w-fit">
+          @switch (item.icon) {
+            @case ('users') {
+              <svg
+                lucideUsers
+                [class]="'w-6 h-6'"
+                [color]="i % 2 === 0 ? colors.neonGreen : colors.neonPink"
+              ></svg>
+            }
+            @case ('baby') {
+              <svg
+                lucideBaby
+                [class]="'w-6 h-6'"
+                [color]="i % 2 === 0 ? colors.neonGreen : colors.neonPink"
+              ></svg>
+            }
+            @case ('dog') {
+              <svg
+                lucideDog
+                [class]="'w-6 h-6'"
+                [color]="i % 2 === 0 ? colors.neonGreen : colors.neonPink"
+              ></svg>
+            }
+            @case ('footprints') {
+              <svg
+                lucideFootprints
+                [class]="'w-6 h-6'"
+                [color]="i % 2 === 0 ? colors.neonGreen : colors.neonPink"
+              ></svg>
+            }
+          }
+        </div>
+        <h3 class="text-xl font-bold mb-2">{{ item.title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">{{ item.desc }}</p>
+      </div>
+    }
+  </section>
+</main>

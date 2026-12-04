@@ -1,0 +1,68 @@
+<div
+  class="min-h-screen text-gray-100 font-sans"
+  [style.backgroundColor]="colors.darkBg"
+>
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a routerLink="/home" class="flex items-center gap-2">
+        <img
+          src="/logo_no_text.svg"
+          alt="Mullet Foot"
+          class="w-12 h-12 md:w-14 md:h-14"
+        />
+        <span class="font-black text-lg tracking-tighter uppercase hidden sm:block">
+          Mullet <span [style.color]="colors.neonGreen">Foot</span>
+        </span>
+      </a>
+      <div class="flex gap-4 md:gap-8 text-sm font-bold uppercase tracking-widest">
+        @for (tab of tabs; track tab) {
+          <a
+            [routerLink]="'/' + tab"
+            class="nav-tab normal-case transition-colors hover:text-white"
+            [style.color]="activeTab() === tab ? colors.neonGreen : '#888'"
+          >
+            {{ tab === 'hustle' ? '🎄 hustle 🎄' : tab }}
+          </a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <router-outlet />
+
+  <!-- Footer / Socials -->
+  <footer class="mt-20 py-12 border-t border-zinc-800 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-center md:text-left">
+        <h3 class="text-2xl font-black italic mb-2 tracking-tight uppercase">
+          Mullet <span [style.color]="colors.neonGreen">Foot</span>
+        </h3>
+        <p class="text-gray-500 text-sm">How Was Your Run?</p>
+      </div>
+
+      <div class="flex flex-col items-center md:items-end gap-4">
+        <div class="flex gap-4">
+          @for (social of socials; track social.icon.title) {
+            <a
+              [href]="social.href"
+              [attr.aria-label]="social.icon.title"
+              class="p-3 rounded-full bg-zinc-900 text-gray-400 hover:text-white hover:bg-zinc-800 transition-all"
+            >
+              <svg role="img" viewBox="0 0 24 24" class="w-6 h-6 fill-current">
+                <title>{{ social.icon.title }}</title>
+                <path [attr.d]="social.icon.path" />
+              </svg>
+            </a>
+          }
+        </div>
+        <p class="text-xs text-gray-600 uppercase tracking-widest">
+          Socials Coming Soon
+        </p>
+      </div>
+    </div>
+    <div class="text-center mt-12 text-[10px] text-gray-600 uppercase tracking-widest">
+      &copy; 2026 Mullet Foot | Sanford, FL
+    </div>
+  </footer>
+</div>

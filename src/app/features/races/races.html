@@ -1,0 +1,38 @@
+<section class="max-w-4xl mx-auto px-4 py-16">
+  <h2 class="text-3xl font-black mb-8 uppercase italic tracking-tighter">
+    Races on Tap
+  </h2>
+  <div class="bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800">
+    @for (race of races; track race.name) {
+      <div
+        class="p-6 border-b border-zinc-800 last:border-0 flex justify-between items-center hover:bg-zinc-800/30 transition-colors"
+      >
+        <div class="flex-1">
+          <div
+            class="text-xs font-black mb-1 uppercase tracking-widest"
+            [style.color]="colors.neonPink"
+          >
+            {{ race.date }}
+          </div>
+          <div class="text-lg font-bold">{{ race.name }}</div>
+          <div class="text-sm text-gray-500">{{ race.location }}</div>
+          @if (race.code) {
+            <div class="text-xs mt-2 px-2 py-1 bg-zinc-800 rounded w-fit">
+              <span class="text-gray-400">Code: </span>
+              <span class="font-bold" [style.color]="colors.neonGreen">{{
+                race.code
+              }}</span>
+              <span class="text-gray-400 ml-2">{{ race.discount }}</span>
+            </div>
+          }
+        </div>
+        <a [href]="race.url" target="_blank" rel="noopener noreferrer">
+          <svg
+            lucideExternalLink
+            [class]="'v-5 h-5 text-zinc-600 hover:text-white transition-colors'"
+          ></svg>
+        </a>
+      </div>
+    }
+  </div>
+</section>
