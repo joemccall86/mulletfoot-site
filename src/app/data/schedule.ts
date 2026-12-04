@@ -21,6 +21,15 @@ export const SCHEDULE: readonly ScheduleItem[] = [
     type: 'green',
   },
   {
+    day: 'Fridays',
+    time: '6:30 PM',
+    location: 'Dees Brothers Brewing',
+    address: '210 Magnolia Ave, Sanford, FL 32771',
+    vibe: 'Friday Night Run',
+    reward: 'Post-Run Brews & Community',
+    type: 'green',
+  },
+  {
     day: 'Sundays',
     time: '6:30 AM',
     location: 'Colonial Room Sanford',

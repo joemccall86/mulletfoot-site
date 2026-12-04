@@ -18,7 +18,7 @@ describe('ScheduleCard', () => {
 
   it('renders the flyer variant with the run-card classes', async () => {
     const fixture = TestBed.createComponent(ScheduleCard);
-    fixture.componentRef.setInput('item', SCHEDULE[1]);
+    fixture.componentRef.setInput('item', SCHEDULE.find((s) => s.day === 'Sundays')!);
     fixture.componentRef.setInput('variant', 'flyer');
     await fixture.whenStable();
 
