@@ -81,6 +81,11 @@ export const ALBUMS: readonly Album[] = [
     ],
   },
   {
+    name: 'Friday',
+    folder: 'Friday',
+    photos: ['fri01-best-damn-race-group.jpg'],
+  },
+  {
     name: '80\'s',
     folder: '80s',
     photos: [
