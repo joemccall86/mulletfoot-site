@@ -53,6 +53,38 @@ describe('buildLeaderboard', () => {
       days: 2,
     });
   });
+
+  it('exposes each week sorted by points, then name', () => {
+    const result = buildLeaderboard(rows);
+
+    expect(result.weeks[0].standings).toEqual([
+      { name: 'Alice', points: 3 },
+      { name: 'Carol', points: 2 },
+      { name: 'Bob', points: 1 },
+    ]);
+  });
+
+  it('keeps weekly standings separate and ties ordered by name', () => {
+    const multiWeek: string[][] = [
+      ['12/06/2026 8:00:00', 'Zoe', 'Team A', 'Run', '1 point', '1'],
+      ['12/07/2026 8:00:00', 'Amy', 'Team A', 'Run', '2 point', '2'],
+      ['12/08/2026 8:00:00', 'Mia', 'Team A', 'Run', '3 point', '3'],
+      ['12/09/2026 8:00:00', 'Bob', 'Individual', 'Run', '3 point', '3'],
+    ];
+
+    const weekTwo = buildLeaderboard(multiWeek).weeks[1];
+
+    expect(weekTwo.standings.map((entry) => entry.name)).toEqual([
+      'Bob',
+      'Mia',
+      'Amy',
+      'Zoe',
+    ]);
+    expect(weekTwo.winners).toEqual([
+      { name: 'Bob', points: 3 },
+      { name: 'Mia', points: 3 },
+    ]);
+  });
 });
 
 describe('getWeekStatus', () => {
