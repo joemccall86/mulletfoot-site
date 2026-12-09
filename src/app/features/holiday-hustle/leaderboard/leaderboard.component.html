@@ -101,20 +101,68 @@
     } @else {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <app-panel title="Top Individuals" [accent]="colors.neonGreen">
-          @for (person of visibleIndividuals(); track person.name; let i = $index) {
-            <app-ranked-row
-              [rank]="i + 1"
-              [name]="person.name"
-              [points]="person.points"
-              [meta]="
-                person.activeDays +
-                ' ' +
-                (person.activeDays === 1 ? 'day' : 'days')
-              "
-              [leaderPoints]="leaderPoints()"
-            />
+          <div
+            panel-actions
+            class="inline-flex items-center rounded-full border border-zinc-700 bg-black/40 p-0.5"
+            role="group"
+            aria-label="Individual standings view"
+          >
+            <button
+              type="button"
+              (click)="setIndividualView('overall')"
+              [attr.aria-pressed]="!isWeekly()"
+              class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors"
+              [class.bg-zinc-700]="!isWeekly()"
+              [class.text-white]="!isWeekly()"
+              [class.text-gray-500]="isWeekly()"
+            >
+              Overall
+            </button>
+            <button
+              type="button"
+              (click)="setIndividualView('weekly')"
+              [attr.aria-pressed]="isWeekly()"
+              class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors"
+              [class.bg-zinc-700]="isWeekly()"
+              [class.text-white]="isWeekly()"
+              [class.text-gray-500]="!isWeekly()"
+            >
+              Weekly
+            </button>
+          </div>
+
+          @if (isWeekly()) {
+            <p
+              class="mb-3 -mt-1 text-[10px] font-black uppercase tracking-widest text-gray-600"
+            >
+              {{ activeWeekLabel() }}
+            </p>
           }
-          @if (individuals().length > showLimit) {
+
+          @if (visibleIndividuals().length === 0) {
+            <p class="text-sm text-gray-500">
+              @if (isWeekly()) {
+                No workouts logged this week yet. Be the first to score.
+              } @else {
+                No individuals on the board yet.
+              }
+            </p>
+          } @else {
+            @for (person of visibleIndividuals(); track person.name; let i = $index) {
+              <app-ranked-row
+                [rank]="i + 1"
+                [name]="person.name"
+                [points]="person.points"
+                [meta]="
+                  person.activeDays +
+                  ' ' +
+                  (person.activeDays === 1 ? 'day' : 'days')
+                "
+                [leaderPoints]="leaderPoints()"
+              />
+            }
+          }
+          @if (displayedIndividuals().length > showLimit) {
             <button
               type="button"
               (click)="toggleIndividuals()"
@@ -123,7 +171,7 @@
               {{
                 showAllIndividuals()
                   ? 'Show top 10'
-                  : 'Show all ' + individuals().length
+                  : 'Show all ' + displayedIndividuals().length
               }}
             </button>
           }

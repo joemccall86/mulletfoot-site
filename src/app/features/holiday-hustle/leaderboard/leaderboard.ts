@@ -31,6 +31,7 @@ export interface Team {
 export interface Week extends WeeklyPeriod {
   topPoints: number;
   winners: Winner[];
+  standings: Individual[];
 }
 
 export interface Totals {
@@ -134,6 +135,20 @@ export const getWeekStatus = (
   return 'in-progress';
 };
 
+export const getActiveWeek = (
+  weeks: readonly Week[],
+  todayKey: string = toLocalDateKey(),
+): Week | undefined => {
+  if (weeks.length === 0) return undefined;
+
+  const live = weeks.find(
+    (week) => getWeekStatus(week, todayKey) === 'in-progress',
+  );
+  if (live) return live;
+
+  return weeks.find((week) => todayKey < week.start) ?? weeks[weeks.length - 1];
+};
+
 const toPoints = (value: unknown, label: unknown): number => {
   const numeric = Number(collapse(value));
   if (Number.isFinite(numeric) && numeric > 0) return numeric;
@@ -191,6 +206,7 @@ export function buildLeaderboard(rows: readonly string[][]): LeaderboardData {
   const people = new Map<string, PersonAccumulator>();
   const dailyByPerson = new Map<string, number>();
   const weeklyByPerson = new Map<string, number>();
+  const weeklyDaysByPerson = new Map<string, Set<string>>();
   const teams = new Map<string, TeamAccumulator>();
   const dailyByTeamMember = new Map<string, number>();
 
@@ -266,6 +282,13 @@ export function buildLeaderboard(rows: readonly string[][]): LeaderboardData {
       weeklyKey,
       (weeklyByPerson.get(weeklyKey) ?? 0) + capped,
     );
+
+    const weeklyDays = weeklyDaysByPerson.get(weeklyKey);
+    if (weeklyDays) {
+      weeklyDays.add(dateKey);
+    } else {
+      weeklyDaysByPerson.set(weeklyKey, new Set([dateKey]));
+    }
   }
 
   for (const [key, points] of dailyByTeamMember) {
@@ -296,23 +319,30 @@ export function buildLeaderboard(rows: readonly string[][]): LeaderboardData {
 
   const weeks: Week[] = WEEKLY_PERIODS.map((period, index) => {
     const prefix = `${index}\u0000`;
-    const standings: Winner[] = [];
+    const standings: Individual[] = [];
 
     for (const [key, points] of weeklyByPerson) {
       if (!key.startsWith(prefix)) continue;
       const person = people.get(key.slice(prefix.length));
-      if (person) standings.push({ name: person.name, points });
+      if (person) {
+        standings.push({
+          name: person.name,
+          points,
+          activeDays: weeklyDaysByPerson.get(key)?.size ?? 0,
+        });
+      }
     }
 
-    const topPoints = standings.reduce(
-      (max, entry) => Math.max(max, entry.points),
-      0,
+    standings.sort(
+      (a, b) => b.points - a.points || a.name.localeCompare(b.name),
     );
+
+    const topPoints = standings[0]?.points ?? 0;
     const winners = standings
       .filter((entry) => entry.points === topPoints)
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .map(({ name, points }) => ({ name, points }));
 
-    return { ...period, topPoints, winners };
+    return { ...period, topPoints, winners, standings };
   });
 
   return {

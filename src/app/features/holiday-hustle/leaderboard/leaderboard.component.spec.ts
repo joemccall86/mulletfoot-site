@@ -91,4 +91,49 @@ describe('Leaderboard', () => {
       'Show top 10',
     );
   });
+
+  it('toggles Top Individuals between overall and the current week', async () => {
+    const rows = [
+      csvRow('Bob', 'Team A', 3, '12/01/2026 8:00:00'),
+      csvRow('Carol', 'Individual', 2, '12/07/2026 8:00:00'),
+      csvRow('Alice', 'Individual', 1, '12/08/2026 8:00:00'),
+    ].join('');
+
+    const fixture = TestBed.createComponent(Leaderboard);
+    fixture.componentRef.setInput('todayKey', '2026-12-09');
+    await fixture.whenStable();
+
+    expectRequest().flush(HEADER + rows);
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.visibleIndividuals()[0].name).toBe('Bob');
+
+    const buttons = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
+        'button',
+      ),
+    );
+    const weeklyButton = buttons.find(
+      (button) => button.textContent?.trim() === 'Weekly',
+    );
+    weeklyButton?.click();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.individualView()).toBe('weekly');
+    expect(fixture.componentInstance.visibleIndividuals()).toEqual([
+      { name: 'Carol', points: 2, activeDays: 1 },
+      { name: 'Alice', points: 1, activeDays: 1 },
+    ]);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Week 2 · Ends Dec 12',
+    );
+
+    const overallButton = buttons.find(
+      (button) => button.textContent?.trim() === 'Overall',
+    );
+    overallButton?.click();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.visibleIndividuals()[0].name).toBe('Bob');
+  });
 });
