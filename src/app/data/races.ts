@@ -9,18 +9,6 @@ export interface Race {
 
 export const RACES: readonly Race[] = [
   {
-    name: "Beck 5k - Santa's Jingle Beer Run",
-    date: 'Dec 5, 2026',
-    location: 'Palatka, FL',
-    url: 'https://runsignup.com/Race/FL/Palatka/Beck5K',
-  },
-  {
-    name: 'Orlando Ugly Sweater 5K',
-    date: 'Dec 6, 2026',
-    location: 'Clermont, FL',
-    url: 'https://runsignup.com/Race/FL/Clermont/orlandouglysweater5k',
-  },
-  {
     name: 'Chosen 4 Change 5K',
     date: 'Dec 12, 2026',
     location: 'Debary, FL',
