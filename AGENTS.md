@@ -29,9 +29,11 @@
 - Keep the `v-48` / `v-3` / `v-5` class names as-is until the parity follow-up.
 - Photo albums are data: add filenames to `src/app/data/photos.ts` after dropping files in `public/assets/photos/<album>/`.
 - No `.env` files needed.
-- **Git workflow**: any content or code change must be committed and pushed directly to `main` so GitHub Actions picks it up. Stage only the changed files, commit, and push — do not leave changes unstaged.
+- **Git workflow**: feature and code work goes on a branch and is merged into `main` locally; only `main` is pushed, so GitHub Actions picks it up. Small content-only updates may still be committed directly to `main`. Stage only the changed files and do not leave changes unstaged.
 
 ## Git Workflow
-- After making any update, stage only the relevant files, commit, and push directly to `main`.
-- Do not create feature branches for simple content updates — push to `main` so the GitHub Actions deploy runs.
-- Use `git add <files>` (not `git add -A` or `git commit -a`) to avoid accidentally staging unrelated working-tree changes.
+- Create a feature branch for feature or code work: `git switch -c feature/<short-name>`.
+- Stage only the relevant files with `git add <files>` (not `git add -A` or `git commit -a`) to avoid accidentally staging unrelated working-tree changes, then commit on the branch.
+- Merge the branch into `main` locally (`git switch main && git merge --no-ff feature/<short-name>`) and push `main` so the GitHub Actions deploy runs. No pull request is needed.
+- Delete the feature branch after merging.
+- Small content-only updates (schedule rows, photo filenames, copy) may still be committed directly to `main`.
