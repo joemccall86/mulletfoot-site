@@ -31,7 +31,6 @@ export interface Team {
 export interface Week extends WeeklyPeriod {
   topPoints: number;
   winners: Winner[];
-  standings: Winner[];
 }
 
 export interface Totals {
@@ -305,13 +304,15 @@ export function buildLeaderboard(rows: readonly string[][]): LeaderboardData {
       if (person) standings.push({ name: person.name, points });
     }
 
-    const sorted = [...standings].sort(
-      (a, b) => b.points - a.points || a.name.localeCompare(b.name),
+    const topPoints = standings.reduce(
+      (max, entry) => Math.max(max, entry.points),
+      0,
     );
-    const topPoints = sorted[0]?.points ?? 0;
-    const winners = sorted.filter((entry) => entry.points === topPoints);
+    const winners = standings
+      .filter((entry) => entry.points === topPoints)
+      .sort((a, b) => a.name.localeCompare(b.name));
 
-    return { ...period, topPoints, winners, standings: sorted };
+    return { ...period, topPoints, winners };
   });
 
   return {
