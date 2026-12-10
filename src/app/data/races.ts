@@ -33,6 +33,12 @@ export const RACES: readonly Race[] = [
     url: 'https://runsignup.com/Race/FL/OrmondBeach/HolidayBridgeChallenge5K',
   },
   {
+    name: "AdventHealth Santa's Twilight 5K - Downtown Clermont",
+    date: 'Dec 19, 2026',
+    location: 'Clermont, FL',
+    url: 'https://runsignup.com/Race/FL/Clermont/SantasTwilight5KClermont',
+  },
+  {
     name: 'Mount Dora Half Marathon & 5K',
     date: 'Dec 19-20, 2026',
     location: 'Mount Dora, FL',
