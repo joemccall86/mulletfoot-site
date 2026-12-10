@@ -27,6 +27,12 @@ export const RACES: readonly Race[] = [
     url: 'https://runsignup.com/Race/FL/Orlando/StuffYourFaceRace',
   },
   {
+    name: 'Holiday Bridge Challenge 5K',
+    date: 'Dec 19, 2026',
+    location: 'Ormond Beach, FL',
+    url: 'https://runsignup.com/Race/FL/OrmondBeach/HolidayBridgeChallenge5K',
+  },
+  {
     name: 'Mount Dora Half Marathon & 5K',
     date: 'Dec 19-20, 2026',
     location: 'Mount Dora, FL',
