@@ -52,4 +52,10 @@ export const RACES: readonly Race[] = [
     location: 'Lake Helen, FL',
     url: 'https://runsignup.com/Race/FL/LakeHelen/stressbuster5k',
   },
+  {
+    name: 'Holiday Five',
+    date: 'Dec 27-31, 2026',
+    location: 'Winter Park, FL',
+    url: 'https://runsignup.com/Race/FL/WinterPark/HolidayFive',
+  },
 ];
