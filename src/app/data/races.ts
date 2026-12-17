@@ -9,24 +9,6 @@ export interface Race {
 
 export const RACES: readonly Race[] = [
   {
-    name: 'Chosen 4 Change 5K',
-    date: 'Dec 12, 2026',
-    location: 'Debary, FL',
-    url: 'https://runsignup.com/Race/FL/Debary/FFCMilesforSmiles5k',
-  },
-  {
-    name: 'Jingle Bell Run - Orlando',
-    date: 'Dec 12, 2026',
-    location: 'Orlando, FL',
-    url: 'https://runsignup.com/Race/FL/Orlando/JingleBellRunOrlando',
-  },
-  {
-    name: 'Stuff Your Face Race',
-    date: 'Dec 12, 2026',
-    location: 'Orlando, FL',
-    url: 'https://runsignup.com/Race/FL/Orlando/StuffYourFaceRace',
-  },
-  {
     name: 'Holiday Bridge Challenge 5K',
     date: 'Dec 19, 2026',
     location: 'Ormond Beach, FL',
