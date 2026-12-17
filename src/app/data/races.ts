@@ -58,4 +58,10 @@ export const RACES: readonly Race[] = [
     location: 'Winter Park, FL',
     url: 'https://runsignup.com/Race/FL/WinterPark/HolidayFive',
   },
+  {
+    name: "New Year's Day NSB 5k",
+    date: 'Jan 1, 2027',
+    location: 'New Smyrna Beach, FL',
+    url: 'https://runsignup.com/Race/FL/NewSmyrnaBeach/NewYearsDayFABA5k',
+  },
 ];
