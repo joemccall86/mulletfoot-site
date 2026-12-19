@@ -33,6 +33,9 @@ export const ALBUMS: readonly Album[] = [
       'thu21-gazebo-costumes.jpg',
       'thu22-ursula-selfie.jpg',
       'thu23-whiteclaw-table.jpg',
+      'thu24-gazebo-green-lights.jpeg',
+      'thu25-celery-city-group.jpeg',
+      'thu26-christmas-house-family.jpeg',
     ],
   },
   {
