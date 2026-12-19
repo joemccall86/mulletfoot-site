@@ -81,6 +81,10 @@ export const ALBUMS: readonly Album[] = [
       'img_e4f9a53f2e92.jpeg',
       'img_b9f49583b219.jpeg',
       'img_7d542f6f4719.jpeg',
+      'sunday-colonial-room-dog.jpg',
+      'sunday-foggy-street-run.jpg',
+      'sunday-night-run-brick.jpg',
+      'sunday-night-selfie-group.jpg',
     ],
   },
   {
